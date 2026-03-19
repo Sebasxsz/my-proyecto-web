@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESIRED BEACH BAR</title>
+    <style>
+        :root {
+            --primary: #0077cc;
+            --primary-dark: #005fa3;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --bg: #f7fafc;
+            --card: #ffffff;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(180deg, #f0f7fc 0%, #fafcff 100%);
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 16px 28px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: #000000;
+            color: white;
+            padding: 14px 16px;
+            box-shadow: 0 8px 24px rgba(7, 36, 69, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .branding {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .logo {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 1.4rem;
+            letter-spacing: 0.04em;
+        }
+
+        .brand-text p {
+            margin: 2px 0 0;
+            font-size: 0.9rem;
+            color: #cce0ff;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 600;
+            padding: 8px 10px;
+            border-radius: 8px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.17);
+            color: #fff;
+        }
+
+        section {
+            margin: 16px 0;
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(27, 56, 93, 0.08);
+        }
+
+        h2 {
+            margin-bottom: 14px;
+            color: #0f4d86;
+            font-size: 1.35rem;
+            border-bottom: 2px solid #dbe9fb;
+            padding-bottom: 8px;
+        }
+
+        .item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s ease;
+        }
+
+        .item.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .item:hover {
+            background: #f8fbff;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .item h3 {
+            margin: 0;
+            font-size: 1rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .price {
+            font-weight: 700;
+            color: #16a34a;
+            white-space: nowrap;
+        }
+
+        .description {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+            grid-column: 1 / -1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            margin-top: 20px;
+            border-top: 1px solid #dbe9fb;
+            background: rgba(255, 255, 255, 0.5);
+            color: #0f4d86;
+        }
+
+        footer a {
+            color: #0d4d8c;
+            margin: 0 8px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #071e3c;
+        }
+
+        .scroll-top {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #0d3f63;
+            color: #fff;
+            border: none;
+            padding: 12px 14px;
+            border-radius: 50px;
+            box-shadow: 0 6px 16px rgba(13, 63, 99, 0.35);
+            cursor: pointer;
+            font-weight: 700;
+            display: none;
+            z-index: 30;
+        }
+
+        .scroll-top.show {
+            display: block;
+        }
+
+        .tiktok-float {
+            position: fixed;
+            right: 20px;
+            bottom: 100px;
+            z-index: 999;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #000;
+            border: 2px solid #fff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .tiktok-float img {
+            width: 30px;
+            height: 30px;
+            transition: transform 0.2s ease;
+        }
+
+        .tiktok-float:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+        }
+
+        .tiktok-float:hover img {
+            transform: scale(1.08);
+        }
+
+        .instagram-float {
+            position: fixed;
+            right: 20px;
+            bottom: 170px;
+            z-index: 999;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            border: 2px solid #fff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .instagram-float img {
+            width: 30px;
+            height: 30px;
+            transition: transform 0.2s ease;
+        }
+
+        .instagram-float:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+        }
+
+        .instagram-float:hover img {
+            transform: scale(1.08);
+        }
+
+        .search-bar {
+            margin: 16px 0 28px;
+            padding-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-bar input {
+            flex: 1;
+            min-width: 240px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #d1d5db;
+            font-size: 0.95rem;
+        }
+
+        .search-bar button {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 12px;
+            background: #0d3f63;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .search-bar button:hover {
+            background: #0a3250;
+        }
+
+        .full-menu-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .full-menu-nav a {
+            text-decoration: none;
+            color: #0f4d86;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .full-menu-nav a:hover {
+            background: #dbe9fb;
+            color: #0d3f63;
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 27, 42, 0.5);
+            z-index: 100;
+        }
+
+        .modal-content {
+            width: min(90%, 420px);
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(15, 31, 62, 0.35);
+            padding: 22px;
+            position: relative;
+        }
+
+        .modal[style*="display: none"] {
+            display: none !important;
+        }
+
+        @media (max-width: 880px) {
+            header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            nav {
+                justify-content: center;
+            }
+            .item {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+            .price {
+                font-size: 0.96rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="branding">
+            <img src="Imagenes/logolocal.jpg" alt="Desired Beach Bar Logo" class="logo">
+            <div class="brand-text">
+                <h1>DESIRED BEACH BAR</h1>
+                <p>Atacames • Menú Oficial</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="full-menu-nav">
+            <a href="#cocteles-clasicos">🍸 Cócteles Clásicos</a>
+            <a href="#tropicales">🌴 Tropicales</a>
+            <a href="#cremosos">🍨 Cremosos</a>
+            <a href="#de-autor">🔥 De Autor</a>
+            <a href="#de-la-casa">🏠 De la Casa</a>
+            <a href="#vasos-whisky">🥃 Vasos de Whisky</a>
+            <a href="#jarras">🍺 Jarras</a>
+            <a href="#micheladas">🌶️ Micheladas</a>
+            <a href="#cervezas">🍻 Cervezas</a>
+            <a href="#botellas">🍾 Botellas</a>
+            <a href="#familiar">🍦 Familiar</a>
+            <a href="#ensalada-fruta">🍉 Ensalada de Fruta</a>
+            <a href="#batidos">🥤 Batidos</a>
+            <a href="#jugos">🍊 Jugos</a>
+            <a href="#sangrias-vino">🍷 Sangrías y Copas de Vino</a>
+            <a href="#shawarma">🌯 Shawarma</a>
+            <a href="#papas-fritas">🍟 Papas Fritas</a>
+            <a href="#hamburguesas">🍔 Hamburguesas</a>
+            <a href="#alitas">🍗 Alitas</a>
+            <a href="#picadas">🥘 Picadas</a>
+        </nav>
+        <div class="search-bar" style="margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <input id="menuFilter" type="search" placeholder="Buscar en el menú..." style="flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 10px; border: 1px solid #d1d5db; font-size: 0.95rem;">
+            <button id="clearFilter" style="padding: 10px 14px; border: none; border-radius: 10px; background: #0d3f63; color: #fff; font-weight: 700; cursor: pointer;">Limpiar</button>
+        </div>
+    <section id="cocteles-clasicos">
+        <h2>🍸 Cócteles Clásicos</h2>
+        <div class="item">
+            <h3>MOJITO</h3>
+            <span class="price">$8</span>
+            <p class="description">Herbal, fresco como el aire del mar. (Limón / Maracuyá / Fresa)</p>
+        </div>
+        <div class="item">
+            <h3>MARGARITA</h3>
+            <span class="price">$8</span>
+            <p class="description">Delicioso, con aromas cítricos de limón. (Limón / Maracuyá / Fresa)</p>
+        </div>
+        <div class="item">
+            <h3>CUBA LIBRE</h3>
+            <span class="price">$8</span>
+            <p class="description">Disfruta de la libertad con una mezcla de ron, gaseosa y un dash de limón.</p>
+        </div>
+        <div class="item">
+            <h3>NEGRONI</h3>
+            <span class="price">$10</span>
+            <p class="description">Fuerte y poderoso, amargo y dulce a la vez. Gin, Campari y vermouth rosso.</p>
+        </div>
+        <div class="item">
+            <h3>OLD FASHION</h3>
+            <span class="price">$10</span>
+            <p class="description">Para los amantes de lo clásico. Whisky bourbon, syrup, angostura.</p>
+        </div>
+        <div class="item">
+            <h3>MARTINI</h3>
+            <span class="price">$8</span>
+            <p class="description">Compuesto de Ginebra, con un toque de vermouth dry.</p>
+        </div>
+        <div class="item">
+            <h3>APPLE MARTINI</h3>
+            <span class="price">$8</span>
+            <p class="description">Refrescante y suave. Vodka, licor de manzana, rodaja de manzana.</p>
+        </div>
+        <div class="item">
+            <h3>GIN TONIC</h3>
+            <span class="price">$8</span>
+            <p class="description">Infalible Ginebra, agua tónica y lim...</p>
+        </div>
+    </section>
+
+    <section id="tropicales">
+        <h2>🌴 Tropicales</h2>
+        <div class="item">
+            <h3>PIÑA COLADA</h3>
+            <span class="price">$8</span>
+            <p class="description">Fresco y dulce, a base de piña, crema de coco, leche condensada, y crema de cacao.</p>
+        </div>
+        <div class="item">
+            <h3>CAIPIRINHA</h3>
+            <span class="price">$5</span>
+            <p class="description">Para los amantes del trago fuerte. Aguardiente de caña, limón, naranja, azúcar.</p>
+        </div>
+        <div class="item">
+            <h3>KRAUTERIÑA</h3>
+            <span class="price">$6</span>
+            <p class="description">Predomina la menta. Aguardiente de caña, limón, naranja, azúcar.</p>
+        </div>
+        <div class="item">
+            <h3>DAIQUIRI</h3>
+            <span class="price">$8</span>
+            <p class="description">Cóctel tradicional con Ron blanco, limón, syrup y un toque de granadina.</p>
+        </div>
+        <div class="item">
+            <h3>CAIPICOCO</h3>
+            <span class="price">$6</span>
+            <p class="description">Aguardiente de coco, limón, naranja, azúcar.</p>
+        </div>
+        <div class="item">
+            <h3>ROSITA</h3>
+            <span class="price">$8</span>
+            <p class="description">Tequila, granadina, triple sec, limón, syrup.</p>
+        </div>
+        <div class="item">
+            <h3>MIMOSA</h3>
+            <span class="price">$8</span>
+            <p class="description">Vino espumoso, zumo de naranja, suave y refrescante como te gusta.</p>
+        </div>
+        <div class="item">
+            <h3>PIÑA TEQUILA</h3>
+            <span class="price">$9</span>
+            <p class="description">Disfruta de esta delicia dentro de una piña hawaiana exótica. Ideal para cumpleañeros.</p>
+        </div>
+        <div class="item">
+            <h3>FRUTOS ROJOS</h3>
+            <span class="price">$8</span>
+            <p class="description">Ginebra a tu gusto, con frutos rojos y bebida gasificada.</p>
+        </div>
+        <div class="item">
+            <h3>OASIS</h3>
+            <span class="price">$8</span>
+            <p class="description">Ideal para novios. Sandía con Vodka, limón, syrup, granadina.</p>
+        </div>
+        <div class="item">
+            <h3>LAGUNA AZUL</h3>
+            <span class="price">$8</span>
+            <p class="description">Vodka, Curaçao blue, triple sec, dash de limón, bebida gasificada.</p>
+        </div>
+        <div class="item">
+            <h3>VODKA CON NARANJA</h3>
+            <span class="price">$8</span>
+            <p class="description">Engáñate que es un jugo y te mandará a dormir.</p>
+        </div>
+        <div class="item">
+            <h3>ARCOÍRIS</h3>
+            <span class="price">$8</span>
+            <p class="description">Los colores predominan en este cóctel, con un toque de ron y cremas.</p>
+        </div>
+        <div class="item">
+            <h3>AMARETO CON NARANJA</h3>
+            <span class="price">$8</span>
+            <p class="description"></p>
+        </div>
+        <div class="item">
+            <h3>DESTORNILLADOR</h3>
+            <span class="price">$8</span>
+            <p class="description">Vodka, zumo de naranja, granadina.</p>
+        </div>
+        <div class="item">
+            <h3>MOSCOW MULE</h3>
+            <span class="price">$8</span>
+            <p class="description">Vodka, zumo de limón, ginger beer, hierba buena.</p>
+        </div>
+        <div class="item">
+            <h3>TEQUILA SUNRISE</h3>
+            <span class="price">$8</span>
+            <p class="description">Tequila, granadina, zumo de naranja.</p>
+        </div>
+        <div class="item">
+            <h3>PALOMA</h3>
+            <span class="price">$8</span>
+            <p class="description">Delicios...</p>
+        </div>
+    </section>
+
+    <section id="cremosos">
+        <h2>🍨 Cremosos</h2>
+        <div class="item">
+            <h3>SEXO EN LA PLAYA</h3>
+            <span class="price">$8</span>
+            <p class="description">Cóctel experiencial. Ron blanco, crema de coco, leche condensada, granadina.</p>
+        </div>
+        <div class="item">
+            <h3>MENTA PLAYERA</h3>
+            <span class="price">$8</span>
+            <p class="description">Ron blanco, crema de menta, leche condensada.</p>
+        </div>
+        <div class="item">
+            <h3>ORGASMO</h3>
+            <span class="price">$8</span>
+            <p class="description">Cremosidad de licor de café, crema de Whisky y amaretto.</p>
+        </div>
+        <div class="item">
+            <h3>EXCÍTAME</h3>
+            <span class="price">$8</span>
+            <p class="description">Ron blanco, crema de coco, amaretto, leche condensada.</p>
+        </div>
+        <div class="item">
+            <h3>SALTAMONTES</h3>
+            <span class="price">$8</span>
+            <p class="description">Vodka, hierba salteada, licor de menta, leche condensada.</p>
+        </div>
+        <div class="item">
+            <h3>ALEXANDER</h3>
+            <span class="price">$8</span>
+            <p class="description">Brandy, licor de cacao, canela.</p>
+        </div>
+        <div class="item">
+            <h3>COCO ROSA</h3>
+            <span class="price">$8</span>
+            <p class="description">Ron blanco, licor de coco, granadina, leche condensada.</p>
+        </div>
+        <div class="item">
+            <h3>CÓCTEL DE FRUTAS</h3>
+            <span class="price">$8</span>
+            <p class="description">Ideal si necesitas un cóctel fresco, dulce y frutal con un tin de ron blanco.</p>
+        </div>
+        <div class="item">
+            <h3>PINK LADY</h3>
+            <span class="price">$8</span>
+            <p class="description">Cóctel de chicas. Gin, granadina,...</p>
+        </div>
+    </section>
+
+    <section id="de-autor">
+        <h2>🔥 De Autor</h2>
+        <div class="item">
+            <h3>CHÚPAMELO AHORITA</h3>
+            <span class="price">$9</span>
+            <p class="description">Cóctel experiencial. Sino lo chupas hasta la garganta lo devuelves.</p>
+        </div>
+        <div class="item">
+            <h3>GASOLINA DE AVIÓN</h3>
+            <span class="price">$8</span>
+            <p class="description">Te mandará a volar con la mezcla entre tequila y aguardiente de caña y un toque de menta.</p>
+        </div>
+        <div class="item">
+            <h3>CUCARACHA ON FIRE</h3>
+            <span class="price">$8</span>
+            <p class="description">La calentura en cada sorbo, te pondrá a ser el alma de la fiesta.</p>
+        </div>
+        <div class="item">
+            <h3>VERANO EN ATACAMES</h3>
+            <span class="price">$8</span>
+            <p class="description">Ron, triple sec, granadina, syrup y zumo de limón.</p>
+        </div>
+    </section>
+
+    <section id="de-la-casa">
+        <h2>🏠 De la Casa</h2>
+        <div class="item">
+            <h3>DESIRED ESPECIAL</h3>
+            <span class="price">$9</span>
+            <p class="description">Vodka, helado de vainilla, leche condensada, rodaja de piña.</p>
+        </div>
+        <div class="item">
+            <h3>CREMA DE WHISKY</h3>
+            <span class="price">$9</span>
+            <p class="description">Whisky, helado de chocolate, leche condensada, crema de cacao, baileys.</p>
+        </div>
+        <div class="item">
+            <h3>LUNA DE MIEL</h3>
+            <span class="price">$9</span>
+            <p class="description">Ron blanco, syrup, miel y limón.</p>
+        </div>
+        <div class="item">
+            <h3>ATACAMES DE NOCHE</h3>
+            <span class="price">$9</span>
+            <p class="description">Cóctel exótico en piña hawaiana. Ron blanco, crema de coco, leche condensada, crema de cacao.</p>
+        </div>
+    </section>
+
+    <section id="vasos-whisky">
+        <h2>🥃 Vasos de Whisky</h2>
+        <div class="item">
+            <h3>BUCHANAN'S DE 12 AÑOS</h3>
+            <span class="price">$12</span>
+        </div>
+        <div class="item">
+            <h3>OLD PARR 12 AÑOS</h3>
+            <span class="price">$12</span>
+        </div>
+        <div class="item">
+            <h3>JACK DANIEL'S 12 AÑOS</h3>
+            <span class="price">$12</span>
+        </div>
+        <div class="item">
+            <h3>CHIVAS REGAL 12 AÑOS</h3>
+            <span class="price">$12</span>
+        </div>
+        <div class="item">
+            <h3>JOHNNY NEGRO 12 AÑOS</h3>
+            <span class="price">$12</span>
+        </div>
+        <div class="item">
+            <h3>JOHNNY ROJO</h3>
+            <span class="price">$10</span>
+        </div>
+    </section>
+
+    <section id="jarras">
+        <h2>🍺 Jarras</h2>
+        <div class="item">
+            <h3>JARRA DE CAIPIRIÑA</h3>
+            <span class="price">$20.00</span>
+        </div>
+        <div class="item">
+            <h3>JARRA DE MICHELADA</h3>
+            <span class="price">$20.00</span>
+        </div>
+        <div class="item">
+            <h3>JARRA DE PILSENER 1LT</h3>
+            <span class="price">$5.00</span>
+        </div>
+        <div class="item">
+            <h3>JARRA DE CLUB 1LT</h3>
+            <span class="price">$5.00</span>
+        </div>
+        <div class="item">
+            <h3>JIRAFA DE CERVEZA PILSENER</h3>
+            <span class="price">$20.00</span>
+        </div>
+        <div class="item">
+            <h3>JIRAFA DE CERVEZA CLUB</h3>
+            <span class="price">$20.00</span>
+        </div>
+        <div class="item">
+            <h3>CAIPIRINHA FRONTERA</h3>
+            <span class="price">$35.00</span>
+        </div>
+        <div class="item">
+            <h3>CUBA LIBRE CASTILLO</h3>
+            <span class="price">$35.00</span>
+        </div>
+        <div class="item">
+            <h3>CUBA LIBRE BACARDI</h3>
+            <span class="price">$45.00</span>
+        </div>
+        <div class="item">
+            <h3>PECERAS</h3>
+            <span class="price">$35.00</span>
+        </div>
+        <div class="item">
+            <h3>CAIPIVODKA</h3>
+            <span class="price">$35.00</span>
+        </div>
+    </section>
+
+    <section id="micheladas">
+        <h2>🌶️ Micheladas</h2>
+        <div class="item">
+            <h3>LIMÓN</h3>
+            <span class="price">$3.00</span>
+        </div>
+        <div class="item">
+            <h3>MARACUYÁ</h3>
+            <span class="price">$3.00</span>
+        </div>
+        <div class="item">
+            <h3>MANGO</h3>
+            <span class="price">$3.00</span>
+        </div>
+        <div class="item">
+            <h3>MICHELADA DE CORONA</h3>
+            <span class="price">$5.00</span>
+        </div>
+    </section>
+
+    <section id="cervezas">
+        <h2>🍻 Cervezas</h2>
+        <div class="item">
+            <h3>PILSENER PERSONAL</h3>
+            <span class="price">$3.00</span>
+        </div>
+        <div class="item">
+            <h3>CLUB VERDE PERSONAL</h3>
+            <span class="price">$3.00</span>
+        </div>
+        <div class="item">
+            <h3>CORONA</h3>
+            <span class="price">$5.00</span>
+        </div>
+        <div class="item">
+            <h3>MODELO</h3>
+            <span class="price">$5.00</span>
+        </div>
+        <div class="item">
+            <h3>HEINEKEN</h3>
+            <span class="price">$5.00</span>
+        </div>
+        <div class="item">
+            <h3>STELLA ARTOIS</h3>
+            <span class="price">$5.00</span>
+        </div>
+        <div class="item">
+            <h3>BUDWEISER</h3>
+            <span class="price">$5.00</span>
+        </div>
+        <div class="item">
+            <h3>PILSENER 600ML</h3>
+            <span class="price">3x $10</span>
+        </div>
+        <div class="item">
+            <h3>CLUB VERDE 550ML</h3>
+            <span class="price">3x $10</span>
+        </div>
+    </section>
+
+    <section id="botellas">
+        <h2>🍾 Botellas</h2>
+        <div class="item">
+            <h3>AGUARDIENTE ANTIOQUEÑO</h3>
+            <span class="price">$40/$60</span>
+        </div>
+        <div class="item">
+            <h3>AGUARDIENTE AMARILLO</h3>
+            <span class="price">$40.00</span>
+        </div>
+        <div class="item">
+            <h3>GRAN MALO</h3>
+            <span class="price">$60.00</span>
+        </div>
+        <div class="item">
+            <h3>TEQUILA CHARRO</h3>
+            <span class="price">$60.00</span>
+        </div>
+        <div class="item">
+            <h3>TEQUILA AZTECA</h3>
+            <span class="price">$40.00</span>
+        </div>
+        <div class="item">
+            <h3>JOSE CUERVO</h3>
+            <span class="price">$90.00</span>
+        </div>
+        <div class="item">
+            <h3>TEQUILA DON JULIO</h3>
+            <span class="price">$180.00</span>
+        </div>
+        <div class="item">
+            <h3>RON BACARDI</h3>
+            <span class="price">$60.00</span>
+        </div>
+        <div class="item">
+            <h3>RON ABUELO</h3>
+            <span class="price">$40.00</span>
+        </div>
+        <div class="item">
+            <h3>RON VIEJO DE CALDAS</h3>
+            <span class="price">$40.00</span>
+        </div>
+        <div class="item">
+            <h3>SKY VODKA</h3>
+            <span class="price">$50.00</span>
+        </div>
+        <div class="item">
+            <h3>JAGERMEISTER</h3>
+            <span class="price">$70.00</span>
+        </div>
+        <div class="item">
+            <h3>SOMETHING SPECIAL</h3>
+            <span class="price">$50.00</span>
+        </div>
+        <div class="item">
+            <h3>GRAND</h3>
+            <span class="price">$50.00</span>
+        </div>
+        <div class="item">
+            <h3>JACK DANIELS</h3>
+            <span class="price">$100.00</span>
+        </div>
+        <div class="item">
+            <h3>DOBLE BLACK</h3>
+            <span class="price">$110.00</span>
+        </div>
+        <div class="item">
+            <h3>JOHNNY ROJO</h3>
+            <span class="price">$60.00</span>
+        </div>
+        <div class="item">
+            <h3>JOHNNY NEGRO</h3>
+            <span class="price">$110.00</span>
+        </div>
+        <div class="item">
+            <h3>JOHNNY AZUL</h3>
+            <span class="price">$400.00</span>
+        </div>
+        <div class="item">
+            <h3>JOHNNY DORADO</h3>
+            <span class="price">$130.00</span>
+        </div>
+        <div class="item">
+            <h3>JOHNNY VERDE</h3>
+            <span class="price">$170.00</span>
+        </div>
+        <div class="item">
+            <h3>CHIVA REGAL</h3>
+            <span class="price">$110.00</span>
+        </div>
+        <div class="item">
+            <h3>BUCHANANS</h3>
+            <span class="price">$110.00</span>
+        </div>
+        <div class="item">
+            <h3>BUCHANANS MASTER</h3>
+            <span class="price">$130.00</span>
+        </div>
+    </section>
+
+    <section id="familiar">
+        <h2>🍦 Familiar</h2>
+        <div class="item">
+            <h3>BANANA SPLIT</h3>
+            <span class="price">$3.50</span>
+        </div>
+        <div class="item">
+            <h3>PIÑA HAWAIANA</h3>
+            <span class="price">$3.50</span>
+        </div>
+        <div class="item">
+            <h3>COPA DE HELADO</h3>
+            <span class="price">$3.50</span>
+        </div>
+    </section>
+
+    <section id="ensalada-fruta">
+        <h2>🍉 Ensalada de Fruta</h2>
+        <div class="item">
+            <h3>NATURAL</h3>
+            <span class="price">$3.50</span>
+        </div>
+        <div class="item">
+            <h3>COCO RALLADO Y LECHE CONDENSADA</h3>
+            <span class="price">$4.00</span>
+        </div>
+        <div class="item">
+            <h3>CON HELADO Y GALLETA</h3>
+            <span class="price">$4.00</span>
+        </div>
+        <div class="item">
+            <h3>CON YOGURT</h3>
+            <span class="price">$4.00</span>
+        </div>
+        <div class="item">
+            <h3>CON RON</h3>
+            <span class="price">$5.00</span>
+        </div>
+    </section>
+
+    <section id="batidos">
+        <h2>🥤 Batidos</h2>
+        <div class="item">
+            <h3>PIÑA</h3>
+            <span class="price">$3</span>
+        </div>
+        <div class="item">
+            <h3>COCO</h3>
+            <span class="price">$3</span>
+        </div>
+        <div class="item">
+            <h3>FRESA</h3>
+            <span class="price">$3</span>
+        </div>
+        <div class="item">
+            <h3>MORA</h3>
+            <span class="price">$3</span>
+        </div>
+        <div class="item">
+            <h3>MELÓN</h3>
+            <span class="price">$3</span>
+        </div>
+        <div class="item">
+            <h3>PAPAYA</h3>
+            <span class="price">$3</span>
+        </div>
+        <div class="item">
+            <h3>BANANO</h3>
+            <span class="price">$3</span>
+        </div>
+    </section>
+
+    <section id="jugos">
+        <h2>🍊 Jugos</h2>
+        <div class="item">
+            <h3>LIMONADA</h3>
+            <span class="price">$2.50</span>
+        </div>
+        <div class="item">
+            <h3>NARANJA</h3>
+            <span class="price">$2.50</span>
+        </div>
+        <div class="item">
+            <h3>SANDÍA</h3>
+            <span class="price">$2.50</span>
+        </div>
+        <div class="item">
+            <h3>PAPAYA</h3>
+            <span class="price">$2.50</span>
+        </div>
+        <div class="item">
+            <h3>MORA</h3>
+            <span class="price">$2.50</span>
+        </div>
+        <div class="item">
+            <h3>PIÑA</h3>
+            <span class="price">$2.50</span>
+        </div>
+    </section>
+
+    <section id="sangrias-vino">
+        <h2>🍷 Sangrías y Copas de Vino</h2>
+        <div class="item">
+            <h3>SANGRÍA</h3>
+            <span class="price">Consultar</span>
+        </div>
+        <div class="item">
+            <h3>COPA DE VINO</h3>
+            <span class="price">Consultar</span>
+        </div>
+    </section>
+
+    <section id="shawarma">
+        <h2>🌯 Shawarma</h2>
+        <div class="item">
+            <h3>SHAWARMA CLÁSICO</h3>
+            <span class="price">$2.50</span>
+            <p class="description">Proteína especial, vegetales, salsa de ajo.</p>
+        </div>
+        <div class="item">
+            <h3>SHAWARMA HAWAIANO</h3>
+            <span class="price">$3.00</span>
+            <p class="description">Proteína especial, piña hawaiana asada, vegetales, salsa de ajo.</p>
+        </div>
+        <div class="item">
+            <h3>SHAWARMA ESPECIAL</h3>
+            <span class="price">$4.00</span>
+            <p class="description">Proteína especial, tocino ahumado, vegetales, salsa de ajo.</p>
+        </div>
+    </section>
+
+    <section id="papas-fritas">
+        <h2>🍟 Papas Fritas</h2>
+        <div class="item">
+            <h3>SALCHIPAPA</h3>
+            <span class="price">$2.50</span>
+            <p class="description">Salchicha, papas fritas, queso criollo rayado, ensalada.</p>
+        </div>
+        <div class="item">
+            <h3>SALCHIPOLLO</h3>
+            <span class="price">$4.00</span>
+            <p class="description">Salchicha, nuggets de pollo, papas fritas, salsa de queso cheddar, ensalada.</p>
+        </div>
+        <div class="item">
+            <h3>SALCHICARNE</h3>
+            <span class="price">$4.50</span>
+            <p class="description">Salchicha, papas fritas, carne, salsa de queso cheddar.</p>
+        </div>
+        <div class="item">
+            <h3>CHORIPAPAS</h3>
+            <span class="price">$3.50</span>
+            <p class="description">Chorizo parrillero, papas fritas, salsa de queso cheddar.</p>
+        </div>
+        <div class="item">
+            <h3>PAPAS COMPLETAS</h3>
+            <span class="price">$4.50</span>
+            <p class="description">Papas fritas, chorizo parrillero, tocino ahumado, salsa de queso cheddar.</p>
+        </div>
+    </section>
+
+    <section id="hamburguesas">
+        <h2>🍔 Hamburguesas</h2>
+        <div class="item">
+            <h3>CLÁSICA</h3>
+            <span class="price">$2.50</span>
+            <p class="description">Carne premium, queso cheddar, vegetales, salsa de la casa.</p>
+        </div>
+        <div class="item">
+            <h3>MEXICANA ESPECIAL</h3>
+            <span class="price">$3.00</span>
+            <p class="description">Carne premium, jalapeños, tocino ahumado, queso cheddar, vegetales, pepinillos, salsa de la casa.</p>
+        </div>
+        <div class="item">
+            <h3>RANCHERA</h3>
+            <span class="price">$4.00</span>
+            <p class="description">Carne premium, chorizo parrillero, queso cheddar, huevo, pepinillos, vegetales, salsa de la casa.</p>
+        </div>
+        <div class="item">
+            <h3>DESIRED BURGER</h3>
+            <span class="price">$3.00</span>
+            <p class="description">Carne premium, tocino ahumado, queso cheddar, huevo, pepinillos, vegetales, salsa de la casa.</p>
+        </div>
+        <div class="item">
+            <h3>HAMBURGUESA HAWAIANA</h3>
+            <span class="price">$5.00</span>
+            <p class="description">Carne premium, piña asada, tocino ahumado, queso cheddar, vegetales, salsa de la casa.</p>
+        </div>
+        <div class="item">
+            <h3>MONSTER BURGER</h3>
+            <span class="price">$6.50</span>
+            <p class="description">Doble carne premium, extra queso cheddar, pepinillos, mozzarella, vegetales, salsa de la casa.</p>
+        </div>
+        <div class="item">
+            <h3>HAMBURGUESA ESPECIAL</h3>
+            <span class="price">$8.50</span>
+            <p class="description">Carne premium, chuleta ahumada, filete de pollo, chorizo parrillero, tocino ahumado, pepinillos, cheddar, vegetales, salsa de la casa.</p>
+        </div>
+    </section>
+
+    <section id="alitas">
+        <h2>🍗 Alitas</h2>
+        <div class="item">
+            <h3>6 ALITAS</h3>
+            <span class="price">$6.00</span>
+        </div>
+        <div class="item">
+            <h3>12 ALITAS</h3>
+            <span class="price">$12.00</span>
+        </div>
+        <div class="item">
+            <h3>18 ALITAS</h3>
+            <span class="price">$18.00</span>
+        </div>
+        <div class="item">
+            <h3>24 ALITAS</h3>
+            <span class="price">$24.00</span>
+        </div>
+        <div class="item">
+            <h3>SABORES</h3>
+            <p class="description">Salsas: BBQ, mostaza y miel, búfalo, fresa jalapeño, maracuyá, mango maracuyá, blackberry, hawai tropic. Incluyen papas fritas + ensalada.</p>
+        </div>
+    </section>
+
+    <section id="picadas">
+        <h2>🥘 Picadas</h2>
+        <div class="item">
+            <h3>PICADA ESPECIAL</h3>
+            <span class="price">$7.00</span>
+            <p class="description">Mix de carnes, tocinos, chorizos, quesos, papas fritas y salsas.</p>
+        </div>
+    </section>
+
+    </main>
+
+    <div id="itemModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <button id="closeModal" style="position:absolute; top:12px; right:12px; border:none; background:transparent; color:#0d3f63; font-size:1.3rem; cursor:pointer;">×</button>
+            <h3 id="modalTitle" style="margin-top:0;">Item</h3>
+            <p id="modalPrice" style="font-weight:700; color:#16a34a; margin:6px 0 12px;"></p>
+            <p id="modalDescription" style="color:#4b5563; font-size:0.95rem;"></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Atacames</p>
+        <a href="https://www.instagram.com/desired_beach" target="_blank">Instagram</a>
+    </footer>
+
+    <a href="https://www.tiktok.com/@desired_beach" target="_blank" class="tiktok-float" aria-label="TikTok">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAMAAAAJbSJIAAABVlBMVEUAAAD/////LlYi8ecq9+0iWlls7+cj7+n///7/LVb/MFpuHy/8J0/8//////0DAADngZiOIznSMVALEg7Pz8/2y9rrOFu3t7fm5uYx6uLvGEf09PTs7Oyenp5QUFCurq5aWlpnZ2fx//8yMjLExMQbGxsnJyeVlZWjo6Pd3d1vb29JSUktLS10dHSysrJfX1+Hh4c7OzsXFxcVAAA3vrY439Sv9fPN+vl/f38LEw0MERQze3UvoJg/zcIgAAAmAAP1M1pmIjHpVXPrkaXjL1qxLEfQMVL65evrHk2jKkHiP2P11+Dso7VCERnhYXynFjphAB1hmJBg3tQFIh0lcmwsr6d87OfohZkfTUkmhn4ONTFwGCmRFDEQIiEyDBHxv830rcDPOFeX8Oy59vY1xcPhb4bmS289DRXf/fzkX35P6eYZUE5TEiFNAA/Aipez39pRq6dfenc0wYI0AAAQmklEQVR4nO2d+V/TSB/Hk7RL29g0HFKblqvlEjzWg8NVeLYrlVZQn0PFBR9FcFE8nuv//+WZI2kn6eSYKy0un9fqCkLI2zm+x3xnRtN/dGmDfgHluiS8+LokvPi6JLz4uiSUqNpUZeUq1Eplqpbej1VPWFmYXa7P3NSCujmzujy7UFH+81USTl2dXr3bRxbU3fr0wpTCt1BFuDJ7q7/ZwrW0Orui6E1UEE5dW73HQOdpsX5bRVtKJ6xM3+Cg83R3WvrAlEtYmY4fd2lDyiS8NiOMhzVzW+JbSSNcuSMJD+uBtIlHEuGCrObraWZBzqtJIbwmPvpompfSWSUQzi4p4YNamh0Cwmvq+KAWrw2Y8Kqa/klqXnA8ChFW5pTzQc0JGUgRQrn2IUp3BkK4sJgaoKY95O+qvIS11RT5oOq8QTMn4ULKfFCcsyoXYe3WAAA1bZWrGXkIV9SawHAtXU2H8PqA+KCm0yCsDxBQ035WTliZHyigpt1kDasYCa8OmA+KcTCyEQ5yCPbENhiZCJcHzeaKyYljIRyMFaRpVQ3h3KC5CM2pIJSfiRHRjHzC4QLUtBuyCYcNECAm9FITEg4fYOJWTEY4N2gaqpJNN4kIh8dM+FWXRTgshr5fSUx/AsLZQXNE6LoMwmFwtsMVn6GKJawMmiFGsbnUWEL58aCd6FNJdVOUcLARfRLF2YwYQgUBIbUJBRoxLlyMJlwR+MEhCmERQYwO+iMJawrShrY98XAC6JeJrh7+MiH0yMVIDzWSUIkv81PGCSrzSKgNowPiKEI1qfufsplMLuNT9lDwmVEJ/wjCmhSgPkHCgLJbqA0F2jGimCqCUNHqEiL0N2J2Df8VP2Kdh1DV8pLbhg45HLf/8iuQyFgM997CCVUtgOJxONIgVRtvNpvl3wSeei90Pg0lVBYyuYTkz8rrjwumYV4ReewDVkJ1DjeN0NopGgUxQi1sPSOM8GdJPP3qJ7R0a79qGOaY0HPD/NMQQoWr2JQ2tHS9BdrwidiDQyabEEKFhUDUcajvFE1jV+zB8yyE1+TAUEVrw7ze7hiF8n2xJ9OL4OiEKhfqaW1Y0q3Rotn8Lvbke8kJb8thoYtCCNXuFMyngo+mNiKVUGmtRT9hCbUiGIktwUcvJiVUOQpD29DS94qmiFcDRWtEGqHaisoQQmATO8aJ4LNp0ymFUHFFVyih/qzafC4WCtNsIoVwTgpIqEJ7qa6PFgSNPm3htJ9QdQo4rA3zwO6/KIiOxH7vtJ9QdV1sGCHSl5ag1b+VgFAOR7iiCC199K+Cj++LE/sI1ZoKLaYNLevD3zRbZLbpMxh9hMrXsyMJ85a+L7L3jbL2HSRUv9QU3YbAwWn8XShBHFyMChJOywIJVSQh0vk/tl52E2/MPXY5hlD9DpE4QuCiNr5m1l4BSK4RGfRrAoQprIfGtqEFYqmDTDazvvb69evt18w/IGASA4TqO2mCXgoCYn3DyeWy2Wwuu838AwLdNEAoNo8lUjwhmG/ypfMDB6aOOQgD3dRPqGipwqcEhFAlffPAAYgcCX//IoafULm51xITWsBPbWwcOC4hC6Lf6PsJ0yh+SkgIWjFfKpUa+7tPnj45ucJCWI8g5DkogFWJCbEmiwXDMMaYumk4oYJl+37RM8JB5WE4lQe2cbJqGiZjOtxnL3yEqdR39RPmI9uwWjAKBhuhrxbMR5hKDSKFkNKGBKHBTFgPJWQ5jYRbtJWZdjgjD+FSGOGUIia/aPnS0R2phL74giSUV4UYNfFRCatnNdSM+XxwUHIRkik3klCmU2qjWi7b+zMh2kwzWizuTUKXW1Ibkq4pSaii+GJi4pfAZ+iEhUL1TRt9EMDkIiT38JGE8mJD2IK/H75e215HlRZ/bBGYNHs4WjTMQvHkWc2ygraDi5B0vklCaYDa0eG2A4MftzgomzmKJNQhoWG+/efes1pwVuWxh76MG0EoayqdeLSN2HJEWdBL9Dd2BKEBazHeNjuj+zpa2ScICwYzITGZEoQS1ivA1PJuC8R1OV/RE/govg2Ba3ZF096fmNXWm+O2rw0L7G1ITKYEoQyfzQZ8EM5rP/R/x1lfwqlsO45Q096WjWKxs3f27Hhyvw30gYvwOpVQsEYIFvq+WoftB7nw7xln5HRj8/y8sddsjZ/g14wihP8C98fKZhGpimTwjMM7VEJhY/FuDfNl3NK8r6ebDR0vuZSL4DXHYwnxSH0PGAsFE/wyYOQE5iBmwjqVcI6fDU8h615dJWq903NiWizDV40mJKu+7l/ZbZrgW0AHNQ0Oa0GushGE/PsOUCX6odt4aBh+3WjkS4RlYyHELtD7t0/KTRPyQURWQmJFnyDkBkTvtJX1emcu42xYvhmfhxBR/jb25GQX6IR5WVEyIXip11l3BIJfBw0UofMSSlHP5PcIBTKJNmzBnIvobMKnWf4wQZiQNb1PI+R3aWy3i6JfBw2dotTbsOfU9Aj5lixQiPQq23VhTunReuqEvWRUj5Az0QYQf3fwHJrLORs6LcYbAGFvH40wIWjD9e4k+hEAUhtxKAi5cxhbWc/P/liit+AFJ/zdNfJgDPr4YI6wBJGh2bjAhLa27cURB3kyA0F21iEh5ByHr7Cpz+VGrBJBZQHBROj+JAiChqSXchJuY0Ofc85Lvvy8ZbU/nLWqVRgElV80jSEg5LOHP2VzqAUzGwFPtP2mUywarvAfBm0P+XyaP1xDMeIzEpb+oQP3iODAwMSx3sB9Gi6/9CjrutubPsDaWRGFdZ5MFAZBQjslwt5Kt2BssZX15lFyGq19KcIY3UBBrNksj5+AIKjVxBXAg4st2AmBR+qF9efEELT0L8Um7pfgtVtj39244C/PUyQksHp/ZI7xbdBJsbU/6ALm0fvi3AMYf7u+t7bttHopPcZnrkq0tUfubslNr4/CvSE4h2uYRqFJSz6kQniDSsiRa3vtElq6G1PApvyEUkgAsEXdA5MKYZ1KyJovBcNrHTtsp4Q3Yx3DxCFMBLY+U78tFUJ6vpQ95/3SwcnD83y+5858AXTQOJQhIKW4MBVCes6bfd3iCE+kXy295CVlrHYH2T/Dze8OiJC+bsHqtrnTYg7MpISOka03w7dLpkJIX3tiN4iP8Brax94j8voONoPl92HflAohff2QfQ0YEEJ7eE6GFC/QNBOx0S4NwrA1YGZzcYhe1mmQC9OPoa0wIjYwpUEYto7PXIvhElok4aci9EfHw3O4LqEv4yGbMKwWgzmPcYgM/oivtuAxJIzalv0Kf5NSwrB6GsYI0XPayKm0pMO4qWC+Df+2QwrhmWRCskpYqK4NN8cp8YS8/gwRRuxZ3qIQfpFL6NstK1CbaGvfYPybJQktdDpCJOE2Cpr9hJ/kEtZDCRn9Nhv6NDkfIXC9W2CiaT4P+Q7oByFf1lebWGtCV1YeYXh9KVu6DXveOV8v1eHpCGCmCW/DQxxS+qwF8PRMmYS+w7/8NdGsZ9Jsw4nf57RZ6HSEiJddd9Me5DcdV1G6Q3T/aFc+Jv9HrDZ/i1KUjk5iCVl378bMmQ0yt7qDfdmQrs2segQh634LdCKSL5EIJ5BWwQizh+8ctxrlnKxjgH4QIKTHk+yK2m/BnFF0cjjC92m/Y5ThXxJejVdouo2bMOc08FwKF/wt1K+NQlkSYOSeGeZ9T2vgjf1+Keynx1XqVOPWM2SI2SkP8+Qw4ALO+rgMOi1m3xOzawrXZZzNYOWyddw58cf3OBb2sqsZ57ybFMiDcATmPQzRA3i6it67xhgF2yhTEzAXUJN7/+r7Unutu9wPs4/ePwvqpIZEYxG9/5AxRrTRAnBgMoVLo1bt38GvfbXePYrOG4UIEM+kgDA0ZmZTzB5S5m760gEv3dDz/Rtf/nP4rvdl9qvt7lp4ziEWOSy91sLrG4JnKHUVtw+YeY0Njq2Ppb7ybKADZ+3w29HRy6Nvj9acrFszBSk3el8LJppnGBBmBcRO/XAVt5ebOfP9zsnmRvIw2+Z7DPjQOs1ksxlgT9x675xbMLxBfJlleU0IXVkZhLH78dk3WYJ4zznv255lWfmSvuF4ZdC938HM69twgEehUdiV1ITxZyqwZ9yAp3natzkLLXmXzkd6Faeo8C1zACYZciEOeAeoUDYqZmZS/LkY+gPWZ36DLgp9i13e2jxwct2ifeegz3Qih800DdEjojwlOduEvWIB9NMNeikUbK7Gx4MRuK9k5GCz4Ws+CIvOS4QLqYqMIZVQn2N+7FrWoVYkwjJhxGQ1Gu7ylL8g5bgD+idcp5LlsSU6Y4hn38V6juLXYIpu94UrG4GqsHYT7jQAjNL8mWTnRDH5NXj+A3b/nDIS3SJaq7tfy3MM8KfbewW3jEGWS5rwrC92g2FrR85XK+8riopWCQJ+grudwFRaLP8qiTDpeW3sZ+4BxPVT3aLOp1TlQVT4Ca4zwpVGaX008Zl7XOcmvtveDKktpQp00SJaZjTxKo4aax9KyHFKMnjD/1Ln0xChWRSVpKBBKAWQ4exLnpEI/vsf6qewq/bt5kUi9ifsVPFSuGkUTqTQQdEvKpd6Bu3d/eh+CiIJeLyOtf+4iMo1oCk8ETygraeQuzwkniMM2uLzaBvXlYbMOaCNLas92kFrjKikSB4g4znC+hzfT/k8Pkrdr9xjbO900CJFASXyn4hd3kGK8SxovmpT29bu73bOJqErQ8XT93fKRbQfDZW9UWumeMV6njf/8YljzeLezj56Bj6dxKPT288ed+BZLCb2tgtlwXODfWI+k13grJrPJ2ax2jr7MAn7q9uatf3jN3tVVDSM6jJhUP9U3hDUtIfs5+rzbnyGw+ptyzSKxWqn9enL2ejo2YvHex1Ih+v5UNWpYZ58l2QFsXjuRuDdNYvu4oD7XOEhAlDwd9R0BVTShzKHqCpTImDERciS7yjpvrSN9rkWUHTUq4bGjdhEGyZtviP16OK7o0R0g/7zp+PuZl60nxcX1ZrlkzFZkURPnPfMSNjd/f7K091ys2liNctPxt7KnF481aMgIgkF73tyl9R+ff79N6Dvn1XAQQnc9yR++JfEySRcAnd2Cdy7xnv6KIeE7l3Tf/y781TcfyhXS3HXAscSDvsdlmEOd3LCH/8eUiW3PEpTzCyTkPDHvw/4T3Cn85/gXu4/wd3qw4h4I84QMhIOHWJSwOSEQ4aYsIsyEepzg6YilGySYSUcIqMRkZYRIhwa05/E0PMRDokDl8BV4yYcCjc83tkWIdQrg44Xl2LDJUFClTeUJtFcUjMoQDjQwcg2BHkJ9auqLkOO02J0Vk0eoV5TdGV3jOrMPZSbMJ2rPoKKSt3LJ9RraacZf45YfFFCqOsLaVz34ekeoxGUQqj+HsGeHnCNQHFCvTKXCt8cq5GXRwi6qvpbzOb5O6gMQjCrqjWOD+mlXGkS6vqsuguSF+lXbadNqOu31bjjNyXwSSIE43FOOt+M4PjzJIlQ11eY92lE6pbQ/ElKGiHQbVk3792YFbB/QckkBAZyWnxEzi8Hd5+JSS4h0MqyiImcX5bWOz1JJwSaur36kIPOrt/m9a6jpIIQauX6KouZXKpfl954rlQRQk0tLNfju+x8fXlBRdt5UkmIVVmYvVOf6W/QpZn6ndmFisRZky71hJ5qtcrKVayVypRysK7SIxyULgkvvi4JL74uCS++Lgkvvv4PaHynOsY0+aIAAAAASUVORK5CYII=" alt="TikTok">
+    </a>
+
+    <a href="https://www.instagram.com/desired_beach" target="_blank" class="instagram-float" aria-label="Instagram">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+    </a>
+
+    <button id="scrollTop" class="scroll-top" aria-label="Subir al inicio">↑</button>
+
+    <script>
+        const filterInput = document.getElementById('menuFilter');
+        const clearFilterButton = document.getElementById('clearFilter');
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        function filterMenu() {
+            const query = filterInput.value.toLowerCase().trim();
+            const items = document.querySelectorAll('.item');
+
+            items.forEach(item => {
+                const title = item.querySelector('h3')?.textContent.toLowerCase() || '';
+                const description = item.querySelector('.description')?.textContent.toLowerCase() || '';
+                const shouldShow = query === '' || title.includes(query) || description.includes(query);
+                item.style.display = shouldShow ? 'grid' : 'none';
+            });
+
+            const sectionHeaders = document.querySelectorAll('section');
+            sectionHeaders.forEach(section => {
+                const visibleItems = section.querySelectorAll('.item:not([style*="display: none"])');
+                section.style.display = visibleItems.length ? 'block' : 'none';
+            });
+        }
+
+        filterInput.addEventListener('input', filterMenu);
+        clearFilterButton.addEventListener('click', () => {
+            filterInput.value = '';
+            filterMenu();
+            filterInput.focus();
+        });
+
+        window.addEventListener('scroll', () => {
+            scrollTopBtn.classList.toggle('show', window.scrollY > 250);
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const items = document.querySelectorAll('.item');
+        const modal = document.getElementById('itemModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalDescription = document.getElementById('modalDescription');
+        const closeModal = document.getElementById('closeModal');
+
+        items.forEach((item, index) => {
+            setTimeout(() => { item.classList.add('show'); }, 40 * index);
+
+            item.addEventListener('click', () => {
+                const title = item.querySelector('h3')?.textContent || 'Item';
+                const price = item.querySelector('.price')?.textContent || 'Precio no disponible';
+                const desc = item.querySelector('.description')?.textContent || 'Descripción no disponible';
+
+                modalTitle.textContent = title;
+                modalPrice.textContent = price;
+                modalDescription.textContent = desc;
+                modal.style.display = 'flex';
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
